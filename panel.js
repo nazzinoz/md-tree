@@ -41,6 +41,8 @@ const pickerPathEl = document.getElementById('picker-path');
 const pickerListEl = document.getElementById('picker-list');
 const pickerChooseButton = document.getElementById('picker-choose');
 const pickerCancelButton = document.getElementById('picker-cancel');
+const fileAccessEl = document.getElementById('file-access');
+const openDetailsButton = document.getElementById('open-details');
 
 let rootText = '';
 let rootUrl = null;
@@ -380,7 +382,7 @@ async function loadRoot() {
     syncTab(false);
   } catch (error) {
     treeEl.replaceChildren();
-    setStatus(error.message + '. Check the path, and make sure "Allow access to file URLs" is on for this extension.', true);
+    setStatus(error.message + '. Check the path.', true);
   }
 }
 
@@ -585,5 +587,19 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
   } catch {
     rootUrl = null;
   }
+  // Without file access no folder can be read, so the controls that read one stay disabled
+  // (panel.html starts them disabled). Turning access on reloads the extension, which closes
+  // the panel, so the check only runs when the panel opens.
+  if (!(await chrome.extension.isAllowedFileSchemeAccess())) {
+    fileAccessEl.hidden = false;
+    return;
+  }
+  for (const control of [form.querySelector('button[type="submit"]'), selectDirButton, refreshButton]) {
+    control.disabled = false;
+  }
   loadRoot();
 })();
+
+openDetailsButton.addEventListener('click', () => {
+  chrome.tabs.create({ url: `chrome://extensions/?id=${chrome.runtime.id}` });
+});

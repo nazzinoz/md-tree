@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "File Tree",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Per-tab side panel with a file:// directory tree; click a file to open it in that tab.",
   "permissions": ["sidePanel", "tabs", "storage"],
   "host_permissions": ["file:///*"],

@@ -9,18 +9,18 @@
     <header class="header">
       <form id="root-form" class="path-box">
         <input id="root-input" placeholder="D:\Projects" spellcheck="false" aria-label="Root directory">
-        <button type="submit" class="icon-button" title="Open">
+        <button type="submit" class="icon-button" title="Open" disabled>
           <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
         </button>
       </form>
       <span class="header-actions">
-        <button id="select-dir" type="button" class="icon-button" title="Select directory">
+        <button id="select-dir" type="button" class="icon-button" title="Select directory" disabled>
           <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
         </button>
         <button id="filter-button" type="button" class="icon-button" title="Filter" aria-expanded="false" aria-controls="filter-bar">
           <svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>
         </button>
-        <button id="refresh" type="button" class="icon-button" title="Reload">
+        <button id="refresh" type="button" class="icon-button" title="Reload" disabled>
           <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
         </button>
       </span>
@@ -40,6 +40,10 @@
       <label class="check"><input type="checkbox" id="show-binary"> Show binary files (cannot open, browser will make a download instead)</label>
     </section>
   </div>
+  <section id="file-access" class="notice" hidden>
+    <p>File Tree needs "Allow access to file URLs" to read folders. Turn it on in the extension details, then click the File Tree icon again.</p>
+    <button id="open-details" type="button" class="button primary">Open extension details</button>
+  </section>
   <div id="status"></div>
   <ul id="tree" class="tree"></ul>
   <section id="picker">

@@ -142,6 +142,13 @@ svg {
   color: var(--accent);
 }
 
+.icon-button:disabled {
+  opacity: 0.4;
+  background: none;
+  color: var(--muted);
+  cursor: default;
+}
+
 /* Filter bar */
 
 .filter-bar {
@@ -280,6 +287,23 @@ body.filter-open .filter-bar {
 
 #status.error {
   color: var(--error);
+}
+
+.notice {
+  margin: 10px 14px 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.notice[hidden] {
+  display: none;
+}
+
+.notice p {
+  margin: 0 0 10px;
 }
 
 /* Tree */
