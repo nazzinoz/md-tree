@@ -597,8 +597,12 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
   for (const control of [form.querySelector('button[type="submit"]'), selectDirButton, refreshButton]) {
     control.disabled = false;
   }
-  loadRoot();
-})();
+  await loadRoot();
+})().catch((error) => {
+  console.error(error);
+  const message = String(error?.message || error).replace(/\.$/, '');
+  setStatus(`${message}. Close the panel and click the File Tree icon again.`, true);
+});
 
 openDetailsButton.addEventListener('click', () => {
   chrome.tabs.create({ url: `chrome://extensions/?id=${chrome.runtime.id}` });
